@@ -1,23 +1,29 @@
-project:
-  name: MyProject
-  description: My awesome project
-  version: 1.0.0
+name: CMS.REPO Build
 
-decoration:
-  readme: true
-  badges: true
-  license: MIT
-  contributing: true
-  code_of_conduct: true
-  security: true
+on:
+  push:
+    branches:
+      - main
 
-github:
-  issue_templates: true
-  pull_request_template: true
-  workflows: true
-  funding: false
+  pull_request:
+    branches:
+      - main
 
-style:
-  readme: modern
-  badges: shields
-  heading_style: clean
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build TypeScript
+        run: npm run build
