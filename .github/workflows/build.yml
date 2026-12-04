@@ -1,0 +1,23 @@
+project:
+  name: MyProject
+  description: My awesome project
+  version: 1.0.0
+
+decoration:
+  readme: true
+  badges: true
+  license: MIT
+  contributing: true
+  code_of_conduct: true
+  security: true
+
+github:
+  issue_templates: true
+  pull_request_template: true
+  workflows: true
+  funding: false
+
+style:
+  readme: modern
+  badges: shields
+  heading_style: clean
